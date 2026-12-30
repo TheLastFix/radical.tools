@@ -32,6 +32,7 @@ import { elementFromLine, writtenLines } from './wikiWrite'
 import { EarsQuickEntry } from './EarsQuickEntry'
 import { MockupWireframe } from './MockupWireframe'
 import { MarkdownText } from './MarkdownText'
+import { BranchDiffBadge, useDiffMark } from './BranchDiffBadge'
 import { RefPicker } from './RefPicker'
 import { DeleteConfirmDialog } from './DeleteConfirmDialog'
 import { wireframeDataUri } from '@radical/common/wireframe'
@@ -2151,6 +2152,9 @@ function WikiElementPage({
   const SubHeading = `h${Math.min(level + 1, 6)}` as 'h2'
 
   const Root = embedded ? 'section' : 'article'
+  // The branch's diff, framed like the canvas outlines a changed node.
+  const diffMark = useDiffMark(node.id)
+  const diffClass = diffMark ? ` diff-marked-${diffMark}` : ''
   // The byline says what the element is and where; of a group there is
   // nothing to say that its name and the path above do not.
   const isGroup = node.type === GROUP_TYPE
@@ -2360,7 +2364,7 @@ function WikiElementPage({
   }
   return (
     <Root
-      className={embedded ? 'wiki-section' : 'wiki-doc'}
+      className={(embedded ? 'wiki-section' : 'wiki-doc') + diffClass}
       data-wiki-node-id={node.id}
       tabIndex={-1}
       onContextMenu={actions.onDiscuss ? menuOnRightClick(actions, menuTarget) : undefined}
@@ -2404,6 +2408,7 @@ function WikiElementPage({
               onCommit={(v) => updateNode(node.id, { label: v })}
             />
           </Heading>
+          <BranchDiffBadge id={node.id} node={node} />
           {embedded && tools}
         </div>
         {/* What the element is: on its own page with where it sits, in a

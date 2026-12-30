@@ -15542,6 +15542,12 @@
     "targetId": "f2d51835-1d89-4283-a8b9-6f3b3e060f05"
   },
   {
+    "id": "7edc1dfd-ef57-42cb-9d1e-b51dece479ca",
+    "relationType": "satisfies",
+    "sourceId": "cb6a98d3-c5bf-4dab-a8c3-ef9072d77086",
+    "targetId": "3b474a0c-01a5-418b-8d8e-7ddbd0bb797d"
+  },
+  {
     "id": "7edcb02c-3201-473f-afec-35b22cfd5322",
     "quote": "we have domains, decision records, requirements and a few types of our own",
     "relationType": "derives",
@@ -16877,6 +16883,12 @@
     "relationType": "satisfies",
     "sourceId": "f971b2de-614a-44d5-8b34-09777f4523c6",
     "targetId": "05aa4962-63a6-4115-810a-8cda52652246"
+  },
+  {
+    "id": "8a307fb8-ab9a-4a30-9742-2eda559f4e8e",
+    "relationType": "verifies",
+    "sourceId": "c730ed3b-2c8e-4ec3-b7a1-58a199f1a005",
+    "targetId": "3b474a0c-01a5-418b-8d8e-7ddbd0bb797d"
   },
   {
     "id": "8a43b6e3-fc27-4212-abcc-aaaa2524123e",
@@ -22907,6 +22919,12 @@
     "relationType": "implements",
     "sourceId": "80ad0d61-7922-49d8-919a-0cbdd58f0092",
     "targetId": "df8f747e-807f-465c-8a1c-714b12943406"
+  },
+  {
+    "id": "bc94ed77-d6fa-41a2-b8bf-35558888d9dc",
+    "relationType": "derives",
+    "sourceId": "3b474a0c-01a5-418b-8d8e-7ddbd0bb797d",
+    "targetId": "030aeb66-9e5c-4bfa-8cb5-5fef7f99077d"
   },
   {
     "id": "bca29333-9128-4155-a867-ec434a448cb3",

@@ -5320,3 +5320,26 @@ span.wiki-link:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .pp-rests-need { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--accent-text, var(--accent)); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .pp-rests-quote { margin: 0; padding: 2px 8px; border-left: 2px solid var(--accent); color: var(--text-secondary); font-size: 12px; font-style: italic; }
 .pp-rests-none, .pp-rests-unquoted { color: var(--warning, #d97706); font-size: 11.5px; }
+
+/* The branch's diff, marked on the table and wiki views (BranchDiffBadge):
+   the canvas' own style — a pill of the colour (its text dark on the green,
+   white on the orange and the red, as C4Nodes' overlay draws it), and a
+   frame of it around the element, as C4Nodes' overlay outlines a changed
+   node; the REMOVED pill reads dashed, as the canvas draws a ghost. */
+.diff-badge { align-self: center; flex: none; padding: 1px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.5; white-space: nowrap; }
+.diff-badge[data-mark="removed"] { border: 1.5px dashed rgb(255 255 255 / 0.85); }
+.tv-chain-cell > .diff-badge { margin: 0 2px; }
+.wiki-title-row > .diff-badge, .wiki-section-head .wiki-title-row > .diff-badge { align-self: center; margin-left: 8px; }
+
+/* The frame: around the row (a table row has no border of its own, the
+   shadow is inset on its cells) and around the wiki article's box. */
+.tv-row.diff-marked-new > .tv-td { box-shadow: inset 0 0 0 2px var(--success); }
+.tv-row.diff-marked-changed > .tv-td { box-shadow: inset 0 0 0 2px var(--warning, #d97706); }
+.tv-row.diff-marked-removed > .tv-td { box-shadow: inset 0 0 0 2px var(--danger); }
+.tv-row.diff-marked-removed > .tv-td:first-child { border-left: 3px dashed var(--danger); }
+article.wiki-doc.diff-marked-new, section.wiki-section.diff-marked-new { box-shadow: inset 0 0 0 2px var(--success); border-radius: 8px; }
+article.wiki-doc.diff-marked-changed, section.wiki-section.diff-marked-changed { box-shadow: inset 0 0 0 2px var(--warning, #d97706); border-radius: 8px; }
+article.wiki-doc.diff-marked-removed, section.wiki-section.diff-marked-removed { box-shadow: inset 0 0 0 2px var(--danger); border-radius: 8px; }
+
+.diff-removed-head { color: var(--danger); font-size: 11.5px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; }
+.diff-removed-row { opacity: 0.85; }
