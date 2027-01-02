@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **The changes of a branch are marked on the table and wiki views.** Where a table or a wiki (the Specification, the Traceability, a decision log…) shows an element the branch has changed since the base, it carries the badge the canvas colours the C4 elements with — NEW, CHANGED, REMOVED — and the wiki's list of pages marks each page the same way beside its name, so the changes are found without opening every page. A table ends with a *Removed on this branch* section naming the removed elements as the base has them. Where the diff was visible only on the C4 canvas, a requirement's or a scenario's change now shows on the views that render it.
+
 ## [0.7.2] - 2026-12-21
 
 ### Fixed

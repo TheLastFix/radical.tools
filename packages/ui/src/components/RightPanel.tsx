@@ -14,7 +14,8 @@ import { MockupWireframe } from './MockupWireframe'
 import { RefPicker } from './RefPicker'
 import { viewShownNodes } from '@radical/common/viewPipeline'
 import { relationTypesAccepted } from '@radical/common/relationRules'
-import { viewChangeCounts, wordDiff } from '@radical/common/branchChanges'
+import { viewChangeCounts } from '@radical/common/branchChanges'
+import { WordChanges } from './DiffText'
 import { modelFieldChanges } from '@radical/common/modelChanges'
 import { originModel, originOf, otherModelFolder } from '@radical/common/model'
 import { builtIn, implementCommand, isBuiltByCode, testsBoundTo, verifyCommand } from '@radical/common/repositoryMapping'
@@ -2512,16 +2513,8 @@ function NodeLink({ id, label }: { id: string; label: string }) {
 }
 
 /** The words removed from and added to a text since the base. */
-function WordChanges({ before, after }: { before: string; after: string }): React.ReactElement {
-  return (
-    <p className="pp-branch-text">
-      {wordDiff(before, after).map((part, i) => (
-        part.kind === 'removed' ? <del key={i}>{part.text}</del>
-          : part.kind === 'added' ? <ins key={i}>{part.text}</ins>
-            : <span key={i}>{part.text}</span>
-      ))}
-    </p>
-  )
+function BranchWordChanges({ before, after }: { before: string; after: string }): React.ReactElement {
+  return <WordChanges before={before} after={after} className="pp-branch-text" removedClassName="" addedClassName="" />
 }
 
 const FIELD_NAMES: Record<string, string> = { label: 'Name', parentId: 'Place', description: 'Description', technology: 'Technology', external: 'External', type: 'Type' }
@@ -2563,7 +2556,7 @@ function BranchFieldChanges({ node, branch }: { node: C4Node; branch?: CardBranc
           <div className="pp-branch-name">{nameOf(c.field)}</div>
           {c.field === 'parentId'
             ? <p className="pp-branch-text">Moved from <del>{place(c.before)}</del> to <ins>{place(c.after)}</ins></p>
-            : <WordChanges before={text(c.before)} after={text(c.after)} />}
+            : <BranchWordChanges before={text(c.before)} after={text(c.after)} />}
         </div>
       ))}
     </section>

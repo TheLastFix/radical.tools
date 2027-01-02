@@ -8,6 +8,7 @@ import { typeNoun } from '@radical/common/metamodel'
 import { AddPicker, type PickerWay } from './AddPicker'
 import { nodeSummary, nodeSummaryDetail } from '@radical/common/nodeSummary'
 import { MarkdownText } from './MarkdownText'
+import { BranchDiffBadge, RemovedHead } from './BranchDiffBadge'
 import { WikiMenu } from './WikiMenu'
 import { editingControl } from './editingControl'
 import { originModel, originOf } from '@radical/common/model'
@@ -172,6 +173,25 @@ export function TableView({ onDiscuss }: { onDiscuss?: (nodeId: string) => void 
   }, [allRows, foldedRows, findHits, find?.only])
 
   const typeName = (type: string) => metamodel.nodeTypes[type]?.label ?? TYPE_LABELS[type as C4ElementType] ?? type
+
+  // The elements the diff removed, as the base has them: the live model
+  // has them no more, so no row shows them — they get their own section,
+  // with the base's label and type, in the order of the base. Read from the
+  // same store field the canvas merges its ghosts from (diffGhostNodes), so
+  // a milestone's diff lists its removed ones too; and only those the view
+  // shows, as the canvas merges the ghosts and then filters them by the
+  // view's node set (viewShownNodes over the merged elements).
+  const ghosts = useDiagramStore((s) => s.showDiff ? s.diffGhostNodes : null)
+  const ghostList = useMemo(() => {
+    if (!ghosts) return []
+    const list = Object.values(ghosts)
+    const shown = viewShownNodes(activeView, { ...ghosts, ...nodes }, relations)
+    return shown ? list.filter((g) => shown.has(g.id)) : list
+  }, [ghosts, activeView, nodes, relations])
+  // The rows' marks, to frame them the way the canvas outlines a changed
+  // node; reactive, like the ghosts' read above.
+  const diffHighlight = useDiagramStore((s) => s.showDiff ? s.diffHighlight : null)
+  const diffMark = (id: string): 'new' | 'changed' | 'removed' | undefined => diffHighlight?.[id] as 'new' | 'changed' | 'removed' | undefined
 
   // The rows and, where something can be added, a + row where it will show:
   // after the rows under each element that is not folded, and at the end.
@@ -407,6 +427,7 @@ export function TableView({ onDiscuss }: { onDiscuss?: (nodeId: string) => void 
         <span className="tv-chain-type" style={chipColors(NODE_COLORS[node.type] ?? metamodel.nodeTypes[node.type]?.color ?? '#555', NODE_FG[node.type] ?? '#fff')}>
           {metamodel.nodeTypes[node.type]?.label ?? TYPE_LABELS[node.type] ?? node.type}
         </span>
+        <BranchDiffBadge id={node.id} node={node} />
         {rawVal || <span className="tv-cell-placeholder">{readOnly || origin ? '—' : 'F2 to name…'}</span>}
         {origin && <span className="tv-origin" title={`From the model ${origin}, read-only`}>{originModel(origin)}</span>}
         {row.alsoIn > 0 && (
@@ -434,7 +455,7 @@ export function TableView({ onDiscuss }: { onDiscuss?: (nodeId: string) => void 
               <tr
                 key={line.row.path}
                 data-node-id={line.row.node.id}
-                className={`tv-row tv-chain-row depth-${Math.min(line.row.depth, 3)}${selectedNodeId === line.row.node.id ? ' tv-row-selected' : ''}${findHits ? (findHits.has(line.row.node.id) ? ' tv-row-found' : ' tv-row-dim') : ''}`}
+                className={`tv-row tv-chain-row depth-${Math.min(line.row.depth, 3)}${selectedNodeId === line.row.node.id ? ' tv-row-selected' : ''}${findHits ? (findHits.has(line.row.node.id) ? ' tv-row-found' : ' tv-row-dim') : ''}${diffMark(line.row.node.id) ? ` diff-marked-${diffMark(line.row.node.id)}` : ''}`}
                 tabIndex={-1}
                 onClick={(e) => { e.stopPropagation(); selectNode(line.row.node.id) }}
                 onDoubleClick={(e) => { e.stopPropagation(); openProperties(line.row.node.id) }}
@@ -482,6 +503,28 @@ export function TableView({ onDiscuss }: { onDiscuss?: (nodeId: string) => void 
               </tr>
             ))}
             {win.after > 0 && <tr className="tv-spacer" aria-hidden style={{ height: win.after }}><td colSpan={2} /></tr>}
+            {ghostList.length > 0 && (
+              <>
+                <tr className="diff-removed-row tv-row" tabIndex={-1}>
+                  <td className="tv-td" colSpan={2}><RemovedHead count={ghostList.length} /></td>
+                </tr>
+                {ghostList.map((ghost) => (
+                  <tr key={ghost.id} className="diff-removed-row tv-row diff-marked-removed" tabIndex={-1}>
+                    <td className="tv-td">
+                      <span className="tv-cell-value tv-chain-cell" title={ghost.label ? `${ghost.label} · as the base had it` : 'As the base had it'}>
+                        <span className="tv-group-toggle-space" />
+                        <span className="tv-chain-type" style={chipColors(NODE_COLORS[ghost.type] ?? metamodel.nodeTypes[ghost.type]?.color ?? '#555', NODE_FG[ghost.type] ?? '#fff')}>
+                          {metamodel.nodeTypes[ghost.type]?.label ?? TYPE_LABELS[ghost.type as C4ElementType] ?? ghost.type}
+                        </span>
+                        <BranchDiffBadge id={ghost.id} />
+                        {ghost.label || <span className="tv-cell-placeholder">—</span>}
+                      </span>
+                    </td>
+                    <td className="tv-td" />
+                  </tr>
+                ))}
+              </>
+            )}
           </tbody>
         </table>
       </div>

@@ -89,11 +89,10 @@ export interface WordPart {
 /** Above this many token pairs the text is shown as replaced whole. */
 const MAX_DIFF_CELLS = 250_000
 
-/** The words removed from `before` and added in `after`, in order, with the
- *  ones they share; whitespace stays with the words around it. */
-export function wordDiff(before: string, after: string): WordPart[] {
-  const a = before.split(/(\s+)/).filter(Boolean)
-  const b = after.split(/(\s+)/).filter(Boolean)
+/** The longest common subsequence of two token lists, walked into runs of
+ *  same, removed and added tokens. The shared body of wordDiff and
+ *  lineDiff: one algorithm, two granularities. */
+function tokenDiff(a: string[], b: string[], before: string, after: string): WordPart[] {
   const parts: WordPart[] = []
   const push = (kind: WordPart['kind'], text: string) => {
     const last = parts[parts.length - 1]
@@ -123,6 +122,27 @@ export function wordDiff(before: string, after: string): WordPart[] {
   while (i < a.length) push('removed', a[i++])
   while (j < b.length) push('added', b[j++])
   return parts
+}
+
+/** The words removed from `before` and added in `after`, in order, with the
+ *  ones they share; whitespace stays with the words around it. */
+export function wordDiff(before: string, after: string): WordPart[] {
+  return tokenDiff(before.split(/(\s+)/).filter(Boolean), after.split(/(\s+)/).filter(Boolean), before, after)
+}
+
+/** The lines removed from `before` and added in `after`, in order, with the
+ *  ones they share; each part holds whole lines joined by their line
+ *  breaks. Git-diff granularity for the long fields, where a word diff
+ *  would paint whole paragraphs. */
+export function lineDiff(before: string, after: string): WordPart[] {
+  // Each token keeps its line break (the last line may not have one), so
+  // the parts join into the text again and the same lines compare alike
+  // wherever they stand.
+  const keep = (text: string): string[] => {
+    const lines = text.split('\n')
+    return lines.map((l, i) => (i < lines.length - 1 ? l + '\n' : l))
+  }
+  return tokenDiff(keep(before), keep(after), before, after)
 }
 
 // ─── How far the change got ──────────────────────────────────────────────────

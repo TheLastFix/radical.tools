@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { C4Node, C4Relation, DiagramView } from '../src/c4'
 import type { ModelCopy } from '../src/model'
 import { builtInGovernanceMetamodel } from '../src/metamodel'
-import { baseCopy, branchChanges, changeWork, viewChangeCounts, wordDiff } from '../src/branchChanges'
+import { baseCopy, branchChanges, changeWork, lineDiff, viewChangeCounts, wordDiff } from '../src/branchChanges'
 import { baseName, baseSince, forgeModelBase, isBaseOld, mayReplaceWithForgeBase, parseModelBase, serializeModelBase } from '../src/formats/modelBase'
 import type { TestCase } from '../src/check'
 
@@ -59,6 +59,23 @@ describe('branch changes', () => {
     ])
     expect(wordDiff('a b c', 'a c')).toEqual([{ kind: 'same', text: 'a ' }, { kind: 'removed', text: 'b ' }, { kind: 'same', text: 'c' }])
     expect(wordDiff('', 'new')).toEqual([{ kind: 'added', text: 'new' }])
+  })
+
+  it('names the lines removed and added, whole, for the long fields', () => {
+    expect(lineDiff('one\ntwo\nthree', 'one\nTwo\nthree')).toEqual([
+      { kind: 'same', text: 'one\n' },
+      { kind: 'removed', text: 'two\n' },
+      { kind: 'added', text: 'Two\n' },
+      { kind: 'same', text: 'three' },
+    ])
+    // A line moved with its break swapped counts as replaced: the tokens
+    // hold the break, so 'a' ending the text and 'a' opening it are not
+    // the same line. The granularity stays the line, not the word.
+    expect(lineDiff('a\nb', 'b\na')).toEqual([
+      { kind: 'removed', text: 'a\nb' },
+      { kind: 'added', text: 'b\na' },
+    ])
+    expect(lineDiff('same', 'same')).toEqual([{ kind: 'same', text: 'same' }])
   })
 })
 

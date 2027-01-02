@@ -5320,3 +5320,43 @@ span.wiki-link:focus-visible { outline: 2px solid var(--accent); outline-offset:
 .pp-rests-need { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--accent-text, var(--accent)); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .pp-rests-quote { margin: 0; padding: 2px 8px; border-left: 2px solid var(--accent); color: var(--text-secondary); font-size: 12px; font-style: italic; }
 .pp-rests-none, .pp-rests-unquoted { color: var(--warning, #d97706); font-size: 11.5px; }
+
+/* The branch's diff, marked on the table and wiki views (BranchDiffBadge):
+   the canvas' own style — a pill of the colour (its text dark on the green,
+   white on the orange and the red, as C4Nodes' overlay draws it), and a
+   frame of it around the element, as C4Nodes' overlay outlines a changed
+   node; the REMOVED pill reads dashed, as the canvas draws a ghost. */
+.diff-badge { align-self: center; flex: none; padding: 1px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px; line-height: 1.5; white-space: nowrap; }
+.diff-badge[data-mark="removed"] { border: 1.5px dashed rgb(255 255 255 / 0.85); }
+.tv-chain-cell > .diff-badge { margin: 0 2px; }
+.wiki-title-row > .diff-badge, .wiki-section-head .wiki-title-row > .diff-badge { align-self: center; margin-left: 8px; }
+
+/* The frame: around the row (a table row has no border of its own, the
+   shadow is inset on its cells) and around the wiki article's box. */
+.tv-row.diff-marked-new > .tv-td { box-shadow: inset 0 0 0 2px var(--success); }
+.tv-row.diff-marked-changed > .tv-td { box-shadow: inset 0 0 0 2px var(--warning, #d97706); }
+.tv-row.diff-marked-removed > .tv-td { box-shadow: inset 0 0 0 2px var(--danger); }
+.tv-row.diff-marked-removed > .tv-td:first-child { border-left: 3px dashed var(--danger); }
+article.wiki-doc.diff-marked-new, section.wiki-section.diff-marked-new { box-shadow: inset 0 0 0 2px var(--success); border-radius: 8px; }
+article.wiki-doc.diff-marked-changed, section.wiki-section.diff-marked-changed { box-shadow: inset 0 0 0 2px var(--warning, #d97706); border-radius: 8px; }
+article.wiki-doc.diff-marked-removed, section.wiki-section.diff-marked-removed { box-shadow: inset 0 0 0 2px var(--danger); border-radius: 8px; }
+
+.diff-removed-head { color: var(--danger); font-size: 11.5px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; }
+
+/* The changed field renders in the page's own flow, at the page's own
+   size and type — the highlight the only difference: what left struck
+   out on red, what came on green, the context untouched, long runs of it
+   folded into one line. */
+.diff-field { margin: 0; font-size: inherit; line-height: inherit; }
+.diff-word.removed { text-decoration: line-through; background: color-mix(in srgb, var(--danger, #ff7373) 20%, transparent); border-radius: 2px; padding: 0 1px; }
+.diff-word.added { background: color-mix(in srgb, var(--success, #6bffb8) 24%, transparent); border-radius: 2px; padding: 0 1px; }
+.diff-md { margin: 0; font-size: inherit; line-height: inherit; }
+.diff-md .md-text { font-size: inherit; line-height: inherit; }
+.diff-md .md-text > :first-child { margin-top: 0; }
+.diff-md .md-text > :last-child { margin-bottom: 0; }
+.diff-md.removed { background: color-mix(in srgb, var(--danger, #ff7373) 16%, transparent); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--danger-text, #b91c1c) 65%, transparent); border-radius: 3px; color: var(--danger-text, #b91c1c); }
+.diff-md.added { background: color-mix(in srgb, var(--success, #6bffb8) 22%, transparent); border-radius: 3px; }
+.diff-line-fold { color: var(--text-secondary, #64748b); font-size: 0.8em; padding: 2px 0; opacity: 0.8; }
+.wiki-nav-item { display: flex; align-items: center; gap: 6px; }
+.wiki-nav-item .diff-badge { flex: none; margin-left: auto; padding: 0 4px; font-size: 8.5px; line-height: 1.5; }
+.diff-removed-row { opacity: 0.85; }

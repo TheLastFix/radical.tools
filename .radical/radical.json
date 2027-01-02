@@ -4909,6 +4909,22 @@
     ] },
     { "element": "4b1df56a-63d1-4bb8-9706-94273958b35c", "name": "Go tests among the facts", "tests": [
       "packages/assay/tests/domain.test.ts › radical assay: Go tests, reported by package › finds the file and the line of each test by its package, in each module, and leaves out one no file declares"
+    ] },
+    { "element": "c730ed3b-2c8e-4ec3-b7a1-58a199f1a005", "name": "Requirement and scenario changes seen on their views", "tests": [
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › a changed element lists its fields before → after, whole text apart",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › the fields that did not change are not listed; empty turns to a word",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › the base missing (the element was not there), the list is empty",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › the changed element renders CHANGED, its fields before → after in the title, in the canvas warning colour",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › the added element renders NEW, the removed one REMOVED dashed, each in the canvas colour",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › an element that did not change renders no badge at all",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › the table marks the changed requirement CHANGED with its before → after, the added scenario NEW, each row in place",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › the table ends with a Removed on this branch section naming the removed elements as the base has them",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › a view whose elements all stayed as they were shows no mark anywhere in the table",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › the section head itself states the count",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › a field the diff marks changed renders its lines in place, git-diff style, folded",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › a long unchanged run folds into one ellipsis line, a few lines kept round each change",
+      "packages/ui/tests/branchDiffBadge.test.ts › the diff badge of the table and wiki views › a run of lines at the end of a text folds the same way",
+      "packages/common/tests/branchChanges.test.ts › branch changes › names the lines removed and added, whole, for the long fields"
     ] }
   ]
 }
